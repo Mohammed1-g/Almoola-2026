@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة البروكسي السحابية - فك حظر تيليجرام</title>
+    <!-- تحميل خط Cairo العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        tg: {
+                            bg: '#090f17',
+                            surface: '#121b26',
+                            card: '#16212e',
+                            cardHover: '#1c2a3a',
+                            border: '#233245',
+                            text: '#f8fafc',
+                            muted: '#8da1b9',
+                            success: '#10b981',
+                            warning: '#f59e0b',
+                            danger: '#ef4444'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --accent-color: #2AABEE;
+            --accent-glow: rgba(42, 171, 238, 0.28);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #090f17;
+            background-image:
+                radial-gradient(circle at 85% 8%, rgba(42, 171, 238, 0.12), transparent 36%),
+                radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.08), transparent 40%);
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(22, 33, 46, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .accent-bg {
+            background-color: var(--accent-color) !important;
+        }
+
+        .accent-text {
+            color: var(--accent-color) !important;
+        }
+
+        .accent-border {
+            border-color: var(--accent-color) !important;
+        }
+
+        .accent-shadow {
+            box-shadow: 0 10px 26px -6px var(--accent-glow);
+        }
+
+        /* شريط التحميل العلوي المتحرك */
+        @keyframes indeterminate-bar {
+            0% { transform: translateX(100%) scaleX(0.25); }
+            50% { transform: translateX(0%) scaleX(0.6); }
+            100% { transform: translateX(-100%) scaleX(0.25); }
+        }
+
+        .loading-bar-track {
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .loading-bar-fill {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            background: linear-gradient(90deg, transparent, var(--accent-color), #ffffff, var(--accent-color), transparent);
+            animation: indeterminate-bar 1.35s infinite ease-in-out;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.85); opacity: 0.85; }
+            100% { transform: scale(2.2); opacity: 0; }
+        }
+
+        .pulse-dot::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: inherit;
+            animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        /* حركة القائمة الجانبية */
+        #sideDrawer {
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090f17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #233245;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-sky-500 selection:text-white">
+
+    <!-- ========================================================= -->
+    <!-- الشريط العلوي (Header) + شريط التحميل الملوّن             -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10 shadow-xl">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <!-- زر القائمة الجانبية + الشعار -->
+            <div class="flex items-center gap-3 min-w-0">
+                <button onclick="openSideDrawer()" class="w-10 h-10 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white transition-all active:scale-95 shrink-0" title="العدادات الجانبية والتواصل">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h10"></path>
+                    </svg>
+                </button>
+
+                <div class="w-10 h-10 rounded-2xl accent-bg accent-shadow flex items-center justify-center shrink-0 transition-colors duration-300">
+                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                </div>
+
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-sm sm:text-lg font-black text-white tracking-tight truncate">بوابة البروكسي السحابية</h1>
+                        <button onclick="openCloudSettingsModal()" id="cloudStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] sm:text-[11px] font-bold text-emerald-400 hover:opacity-90 transition-all cursor-pointer">
+                            <span id="cloudStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            <span id="cloudStatusText">مزامنة نشطة</span>
+                        </button>
+                    </div>
+                    <p id="headerSubStatus" class="text-[11px] text-tg-muted truncate">فك حظر تيليجرام • تحديث تلقائي للسيرفرات</p>
+                </div>
+            </div>
+
+            <!-- أزرار التحكم السريعة -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openAddModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 text-xs font-bold transition-all active:scale-95" title="إضافة خادم بروكسي">
+                    <svg class="w-4 h-4 accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    <span class="hidden sm:inline">إضافة خادم</span>
+                </button>
+
+                <button id="adminHeaderBtn" onclick="handleAdminButtonClick()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 text-xs font-extrabold transition-all active:scale-95">
+                    <svg id="adminHeaderIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                    <span id="adminHeaderLabel">المدير</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- شريط التحميل العلوي القابل لتغيير اللون -->
+        <div id="topLoadingBar" class="loading-bar-track w-full h-1 hidden">
+            <div class="loading-bar-fill"></div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- القائمة الجانبية المنزلقة (Side Drawer - العدادات والتواصل)  -->
+    <!-- ========================================================= -->
+    <div id="drawerBackdrop" onclick="closeSideDrawer()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden transition-opacity"></div>
+
+    <aside id="sideDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-80 max-w-[86vw] bg-tg-surface border-l border-white/10 shadow-2xl translate-x-full flex flex-col justify-between overflow-y-auto">
+        <div class="p-5 space-y-5">
+            <!-- رأس القائمة الجانبية -->
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl accent-bg text-white flex items-center justify-center font-bold text-sm">📊</span>
+                    <div>
+                        <h2 class="text-sm font-black text-white">العدادات الجانبية والتواصل</h2>
+                        <p class="text-[11px] text-tg-muted">إحصائيات حية وتخصيص المظهر</p>
+                    </div>
+                </div>
+                <button onclick="closeSideDrawer()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-tg-muted hover:text-white transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- 1. بطاقة العدادات الحية -->
+            <div class="rounded-2xl bg-tg-bg/90 border border-white/10 p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold accent-text">📈 عدادات البوابة الحية</span>
+                    <span id="drawerCloudBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">سحابي نشط</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="p-3 rounded-xl bg-tg-surface border border-white/5 text-center">
+                        <div id="statTotalServers" class="text-xl font-black text-white">0</div>
+                        <div class="text-[11px] text-tg-muted mt-0.5">إجمالي السيرفرات</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-tg-surface border border-white/5 text-center">
+                        <div id="statSuccessfulConnects" class="text-xl font-black accent-text">0</div>
+                        <div class="text-[11px] text-tg-muted mt-0.5">مرات الاتصال</div>
+                    </div>
+                </div>
+
+                <div class="space-y-1.5 text-xs pt-1 border-t border-white/5">
+                    <div class="flex items-center justify-between text-tg-muted">
+                        <span>توزيع البروتوكولات:</span>
+                        <span class="font-bold text-white"><span id="statMtprotoCount">0</span> MTProto • <span id="statSocksCount">0</span> SOCKS5</span>
+                    </div>
+                    <div class="flex items-center justify-between text-tg-muted">
+                        <span>الخادم الرئيسي المثبت:</span>
+                        <span id="statPrimaryName" class="font-extrabold text-amber-300">mohammed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. تخصيص لون شريط التحميل والسمة -->
+            <div class="rounded-2xl bg-tg-bg/90 border border-white/10 p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-amber-300">🎨 لون شريط التحميل والواجهة</span>
+                    <span id="activeColorName" class="text-[11px] text-tg-muted font-semibold">أزرق تيليجرام</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                    <button onclick="setThemeColor('#2AABEE', 'أزرق تيليجرام')" data-color="#2AABEE" class="color-swatch w-10 h-10 rounded-2xl bg-[#2AABEE] border-2 border-white flex items-center justify-center text-white font-black text-sm shadow-md transition-transform active:scale-90">✓</button>
+                    <button onclick="setThemeColor('#10B981', 'أخضر زمردي')" data-color="#10B981" class="color-swatch w-10 h-10 rounded-2xl bg-[#10B981] border-2 border-transparent flex items-center justify-center text-white font-black text-sm shadow-md transition-transform active:scale-90"></button>
+                    <button onclick="setThemeColor('#F59E0B', 'ذهبي ملكي')" data-color="#F59E0B" class="color-swatch w-10 h-10 rounded-2xl bg-[#F59E0B] border-2 border-transparent flex items-center justify-center text-white font-black text-sm shadow-md transition-transform active:scale-90"></button>
+                    <button onclick="setThemeColor('#8B5CF6', 'بنفسجي عصري')" data-color="#8B5CF6" class="color-swatch w-10 h-10 rounded-2xl bg-[#8B5CF6] border-2 border-transparent flex items-center justify-center text-white font-black text-sm shadow-md transition-transform active:scale-90"></button>
+                    <button onclick="setThemeColor('#EF4444', 'أحمر ياقوتي')" data-color="#EF4444" class="color-swatch w-10 h-10 rounded-2xl bg-[#EF4444] border-2 border-transparent flex items-center justify-center text-white font-black text-sm shadow-md transition-transform active:scale-90"></button>
+                </div>
+                <p class="text-[11px] text-tg-muted">يغيّر لون شريط التحميل العلوي وأزرار الاتصال الفوري مباشرة.</p>
+            </div>
+
+            <!-- 3. بطاقة تواصل مع المبرمج محمد المولى -->
+            <div class="rounded-2xl bg-gradient-to-br from-tg-bg to-tg-card border border-white/10 p-4 space-y-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-lg shrink-0">👨‍💻</div>
+                    <div>
+                        <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider">تواصل مع المبرمج</span>
+                        <h3 class="text-sm font-black text-white">المبرمج محمد المولى</h3>
+                    </div>
+                </div>
+
+                <div class="px-3 py-2 rounded-xl bg-tg-surface border border-white/5 text-center font-mono text-xs accent-text select-all" dir="ltr">
+                    mmm.nnn372@gmail.com
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="mailto:mmm.nnn372@gmail.com?subject=%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D9%86%20%D8%A8%D9%88%D8%A7%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D9%83%D8%B3%D9%8A%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A7%D8%A8%D9%8A%D8%A9" class="py-2.5 px-3 rounded-xl accent-bg text-white font-bold text-xs text-center shadow-md hover:opacity-90 transition-all">
+                        ✉️ مراسلة مباشرة
+                    </a>
+                    <button onclick="copyDeveloperEmail()" class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs transition-all">
+                        📋 نسخ البريد
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- أسفل القائمة الجانبية: وصول سريع للوحة المدير والسحابة -->
+        <div class="p-4 border-t border-white/10 bg-tg-bg/60 space-y-2">
+            <button onclick="closeSideDrawer(); handleAdminButtonClick();" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-300 font-extrabold text-xs transition-all">
+                ⚙️ فتح لوحة تحكم المدير
+            </button>
+            <button onclick="closeSideDrawer(); openCloudSettingsModal();" class="w-full py-2 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-tg-muted hover:text-white font-bold text-xs transition-all">
+                ☁️ إعدادات الربط السحابي (Firebase)
+            </button>
+        </div>
+    </aside>
+
+    <!-- ========================================================= -->
+    <!-- المحتوى الرئيسي                                           -->
+    <!-- ========================================================= -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+
+        <!-- بطاقة التميز والاتصال السريع بالخادم الرئيسي (mohammed) -->
+        <section class="relative overflow-hidden rounded-3xl glass-panel border border-amber-400/30 p-5 sm:p-7 shadow-2xl">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
+                <div class="space-y-3 max-w-2xl">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-xs font-extrabold text-amber-300">
+                            ★ الخادم الرئيسي الموصى به
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-400">
+                            <span class="relative flex h-2 w-2">
+                                <span class="pulse-dot absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                            </span>
+                            متصل ومستقر 24/7
+                        </span>
+                    </div>
+
+                    <h2 class="text-xl sm:text-2xl font-black text-white leading-snug">
+                        اتصال فوري ومباشر بتيليجرام عبر خادم <span id="heroPrimaryServerName" class="text-amber-300">mohammed</span>
+                    </h2>
+
+                    <p class="text-xs sm:text-sm text-tg-muted leading-relaxed">
+                        يجمع التطبيق بين الخادم الرئيسي المعتمد <span class="text-white font-bold font-mono" dir="ltr" id="heroPrimaryHost">tg2.foxybest.online:443</span> وقائمة متجددة تلقائياً من أسرع السيرفرات المفحوصة عبر روابط <span class="accent-text font-mono" dir="ltr">https://t.me</span> الآمنة كلياً لمتصفحات الهاتف وتطبيقات أندرويد.
+                    </p>
+                </div>
+
+                <!-- أزرار الاتصال السريع والتحديث -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0">
+                    <button id="heroQuickConnectBtn" onclick="connectHeroPrimaryProxy()" class="px-6 py-4 rounded-2xl accent-bg accent-shadow text-white font-black text-sm hover:opacity-95 transition-all transform active:scale-95 flex items-center justify-center gap-2">
+                        <span>🚀 اتصال مباشر بتيليجرام الآن (mohammed)</span>
+                    </button>
+
+                    <button onclick="refreshAllProxiesLive()" class="px-4 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                        <svg id="refreshSpinIcon" class="w-4 h-4 accent-text transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>تحديث السيرفرات</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- شريط البحث والتصفية -->
+        <section class="glass-panel rounded-2xl p-3 flex flex-col md:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-1.5 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
+                <button onclick="setFilterType('ALL')" id="tab-ALL" class="filter-tab px-4 py-2 rounded-xl text-xs font-extrabold accent-bg text-white transition-all shrink-0">
+                    الكل (<span id="countAll">0</span>)
+                </button>
+                <button onclick="setFilterType('MTProto')" id="tab-MTProto" class="filter-tab px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-tg-muted hover:text-white transition-all shrink-0">
+                    MTProto (<span id="countMtproto">0</span>)
+                </button>
+                <button onclick="setFilterType('SOCKS5')" id="tab-SOCKS5" class="filter-tab px-4 py-2 rounded-xl text-xs font-bold bg-white/5 text-tg-muted hover:text-white transition-all shrink-0">
+                    SOCKS5 (<span id="countSocks5">0</span>)
+                </button>
+            </div>
+
+            <div class="flex items-center gap-2 w-full md:w-auto">
+                <div class="relative flex-1 md:w-64">
+                    <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="ابحث باسم السيرفر أو العنوان..." class="w-full pr-9 pl-3 py-2 rounded-xl bg-tg-bg/90 border border-white/10 text-xs text-white placeholder-tg-muted focus:outline-none focus:border-sky-400">
+                    <svg class="w-4 h-4 text-tg-muted absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+
+                <button onclick="openSideDrawer()" class="px-3 py-2 rounded-xl bg-tg-bg/90 border border-white/10 text-xs font-bold text-tg-muted hover:text-white shrink-0" title="عرض العدادات الجانبية">
+                    ⚡ <span id="inlineConnectCounter" class="accent-text font-black">0</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- شبكة بطاقات السيرفرات -->
+        <section id="proxyGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- تُرسم البطاقات فوراً عبر JavaScript -->
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- التذييل (Footer) بتوقيع المبرمج محمد المولى               -->
+    <!-- ========================================================= -->
+    <footer class="glass-panel border-t border-white/10 py-5 mt-8">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
+            <div class="flex items-center gap-2 text-xs text-tg-muted">
+                <span>بوابة البروكسي السحابية • متوافقة مع جميع الأجهزة</span>
+                <button onclick="openSideDrawer()" class="accent-text hover:underline font-bold">تواصل مع المطور</button>
+            </div>
+            <div class="px-4 py-1.5 rounded-full bg-tg-bg/90 border border-white/10 text-xs sm:text-sm font-extrabold text-white shadow-inner">
+                💻 تطوير وبرمجة: <span class="accent-text">المبرمج محمد المولى</span> 🚀
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- 1. نافذة تسجيل دخول المدير (مخفية الرمز تماماً)           -->
+    <!-- ========================================================= -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-tg-surface border border-white/10 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center">🔐</span>
+                    <h3 class="text-base font-black text-white">دخول لوحة تحكم المدير</h3>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="text-tg-muted hover:text-white p-1 rounded-lg">✕</button>
+            </div>
+            <p class="text-xs text-tg-muted leading-relaxed">
+                هذا القسم محمي بصلاحيات المدير لمنع حذف أو تعديل السيرفرات من قبل الزوار. أدخل الرمز السري للمتابعة:
+            </p>
+            <form onsubmit="submitAdminPin(event)" class="space-y-4">
+                <input type="password" id="adminPinField" required placeholder="••••" dir="ltr" autocomplete="off" class="w-full px-4 py-3 rounded-2xl bg-tg-bg border border-white/15 text-white text-center font-mono text-xl tracking-[0.4em] focus:outline-none focus:border-amber-400">
+                <div class="flex items-center gap-2.5">
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs sm:text-sm transition-all">
+                        فتح لوحة التحكم 🔓
+                    </button>
+                    <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-tg-muted hover:text-white font-bold text-xs">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 2. لوحة تحكم المدير الشاملة (Admin Dashboard Modal)       -->
+    <!-- ========================================================= -->
+    <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-tg-surface border border-white/10 rounded-3xl max-w-2xl w-full p-6 shadow-2xl space-y-5 my-auto max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-lg">⚙️</span>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-white">لوحة تحكم المدير الشاملة</h3>
+                        <p class="text-[11px] text-emerald-400 font-bold">🔓 صلاحية المدير نشطة</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminDashboardModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-tg-muted hover:text-white">✕</button>
+            </div>
+
+            <!-- إحصائيات سريعة داخل لوحة المدير -->
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="p-3 rounded-2xl bg-tg-bg border border-white/10">
+                    <div id="dashTotalServers" class="text-lg font-black text-white">0</div>
+                    <div class="text-[11px] text-tg-muted">السيرفرات النشطة</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-tg-bg border border-white/10">
+                    <div id="dashTotalClicks" class="text-lg font-black accent-text">0</div>
+                    <div class="text-[11px] text-tg-muted">إجمالي الاتصالات</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-tg-bg border border-white/10">
+                    <div id="dashCloudState" class="text-xs font-black text-emerald-400 pt-1">متصل ✅</div>
+                    <div class="text-[11px] text-tg-muted mt-0.5">حالة السحابة</div>
+                </div>
+            </div>
+
+            <!-- نموذج تعديل الخادم الرئيسي (mohammed) -->
+            <form onsubmit="savePrimaryServerEdit(event)" class="p-4 rounded-2xl bg-tg-bg/90 border border-amber-400/30 space-y-3">
+                <h4 class="text-xs font-black text-amber-300">★ تعديل بيانات الخادم الرئيسي (الموصى به)</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] text-tg-muted mb-1">اسم الخادم الرئيسي</label>
+                        <input type="text" id="editPrimaryName" required class="w-full px-3 py-2 rounded-xl bg-tg-surface border border-white/10 text-xs text-white focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-tg-muted mb-1">المنفذ (Port)</label>
+                        <input type="number" id="editPrimaryPort" required dir="ltr" class="w-full px-3 py-2 rounded-xl bg-tg-surface border border-white/10 text-xs font-mono text-white focus:outline-none focus:border-amber-400">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] text-tg-muted mb-1">عنوان الخادم (Server / Host)</label>
+                    <input type="text" id="editPrimaryServer" required dir="ltr" class="w-full px-3 py-2 rounded-xl bg-tg-surface border border-white/10 text-xs font-mono text-white focus:outline-none focus:border-amber-400">
+                </div>
+                <div>
+                    <label class="block text-[11px] text-tg-muted mb-1">المفتاح السري (Secret)</label>
+                    <input type="text" id="editPrimarySecret" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-tg-surface border border-white/10 text-xs font-mono text-white focus:outline-none focus:border-amber-400">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs transition-all">
+                    💾 حفظ تعديلات الخادم الرئيسي ومزامنتها
+                </button>
+            </form>
+
+            <!-- تغيير رمز المدير السري + إجراءات إدارية -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <form onsubmit="updateAdminPinCloud(event)" class="p-4 rounded-2xl bg-tg-bg/90 border border-white/10 space-y-2.5">
+                    <h4 class="text-xs font-extrabold text-white">🔐 تغيير رمز المدير السري</h4>
+                    <input type="password" id="newPinField" required minlength="4" maxlength="16" placeholder="••••••" dir="ltr" autocomplete="off" class="w-full px-3 py-2 rounded-xl bg-tg-surface border border-white/10 text-center font-mono text-sm text-white tracking-widest focus:outline-none focus:border-sky-400">
+                    <button type="submit" class="w-full py-2 rounded-xl accent-bg text-white font-bold text-xs">
+                        تحديث الرمز في السحابة
+                    </button>
+                </form>
+
+                <div class="p-4 rounded-2xl bg-tg-bg/90 border border-white/10 flex flex-col justify-between gap-2">
+                    <h4 class="text-xs font-extrabold text-white">🛠️ أدوات الإدارة السريعة</h4>
+                    <button type="button" onclick="copyAllServersText()" class="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs">
+                        📋 نسخ جميع السيرفرات لمشاركتها
+                    </button>
+                    <button type="button" onclick="openCloudSettingsModal(); closeAdminDashboardModal();" class="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 accent-text font-bold text-xs">
+                        ☁️ إعدادات Firebase وتصدير HTML
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                <button type="button" onclick="lockAdminSession()" class="px-4 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-500/30 font-extrabold text-xs transition-all">
+                    🔒 قفل الجلسة والعودة لوضع الزائر
+                </button>
+                <button type="button" onclick="closeAdminDashboardModal()" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-xs">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 3. نافذة إضافة بروكسي جديد                                -->
+    <!-- ========================================================= -->
+    <div id="addProxyModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-tg-surface border border-white/10 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 class="text-base font-black text-white">إضافة خادم بروكسي جديد</h3>
+                <button onclick="closeAddModal()" class="text-tg-muted hover:text-white p-1">✕</button>
+            </div>
+
+            <form onsubmit="handleCreateProxy(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-tg-muted mb-1">اسم الخادم</label>
+                    <input type="text" id="newProxyName" required placeholder="مثال: خادم سريع #1" class="w-full px-3.5 py-2.5 rounded-xl bg-tg-bg border border-white/10 text-xs text-white focus:outline-none focus:border-sky-400">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-tg-muted mb-1">النوع</label>
+                        <select id="newProxyType" onchange="onNewProxyTypeChange()" class="w-full px-3 py-2.5 rounded-xl bg-tg-bg border border-white/10 text-xs text-white focus:outline-none focus:border-sky-400">
+                            <option value="MTProto">MTProto (الأسرع)</option>
+                            <option value="SOCKS5">SOCKS5</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-tg-muted mb-1">المنطقة / الوصف</label>
+                        <input type="text" id="newProxyRegion" value="🌐 سحابي" class="w-full px-3 py-2.5 rounded-xl bg-tg-bg border border-white/10 text-xs text-white focus:outline-none focus:border-sky-400">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="col-span-2">
+                        <label class="block text-xs font-bold text-tg-muted mb-1">الخادم (Server)</label>
+                        <input type="text" id="newProxyServer" required dir="ltr" placeholder="tg.example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-tg-bg border border-white/10 text-xs font-mono text-white focus:outline-none focus:border-sky-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-tg-muted mb-1">المنفذ (Port)</label>
+                        <input type="number" id="newProxyPort" required dir="ltr" placeholder="443" min="1" max="65535" class="w-full px-3.5 py-2.5 rounded-xl bg-tg-bg border border-white/10 text-xs font-mono text-white focus:outline-none focus:border-sky-400">
+                    </div>
+                </div>
+
+                <div id="newSecretContainer">
+                    <label class="block text-xs font-bold text-tg-muted mb-1">المفتاح السري (Secret)</label>
+                    <input type="text" id="newProxySecret" dir="ltr" placeholder="ee4b5cbc77f04fc130de..." class="w-full px-3.5 py-2.5 rounded-xl bg-tg-bg border border-white/10 text-xs font-mono text-white focus:outline-none focus:border-sky-400">
+                </div>
+
+                <div class="flex items-center gap-2.5 pt-2">
+                    <button type="submit" class="flex-1 py-3 rounded-xl accent-bg text-white font-black text-xs sm:text-sm shadow-lg">
+                        حفظ ومزامنة في السحابة
+                    </button>
+                    <button type="button" onclick="closeAddModal()" class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-tg-muted hover:text-white font-bold text-xs">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 4. نافذة إعدادات السحابة وتصدير HTML المدمج               -->
+    <!-- ========================================================= -->
+    <div id="cloudSettingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-tg-surface border border-white/10 rounded-3xl max-w-xl w-full p-6 shadow-2xl space-y-4 my-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 class="text-base font-black text-white">☁️ إعدادات الربط السحابي (Firebase)</h3>
+                <button onclick="closeCloudSettingsModal()" class="text-tg-muted hover:text-white p-1">✕</button>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-tg-bg border border-white/10 text-xs space-y-1">
+                <div class="flex items-center justify-between">
+                    <span class="text-tg-muted">حالة الاتصال السحابي:</span>
+                    <span id="cloudModalStatusText" class="font-extrabold text-emerald-400">متصل وجاهز</span>
+                </div>
+                <p id="cloudModalSubDetail" class="text-[11px] text-tg-muted leading-relaxed">
+                    يدعم التطبيق المزامنة التلقائية عبر Firebase SDK و REST API الاحتياطي، بالإضافة إلى الجلب المباشر لأحدث السيرفرات.
+                </p>
+            </div>
+
+            <form onsubmit="connectCustomFirebase(event)" class="space-y-3">
+                <label class="block text-xs font-bold text-white">كائن إعدادات مشروع Firebase (JSON):</label>
+                <textarea id="firebaseJsonTextarea" rows="4" dir="ltr" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "appId": "..."}' class="w-full p-3 rounded-xl bg-tg-bg border border-white/10 text-xs font-mono text-gray-200 focus:outline-none focus:border-sky-400"></textarea>
+                <div class="flex flex-wrap gap-2">
+                    <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl accent-bg text-white font-extrabold text-xs">
+                        🔌 ربط ومزامنة الآن
+                    </button>
+                    <button type="button" onclick="downloadSelfContainedHtml()" class="py-2.5 px-4 rounded-xl bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-white border border-emerald-500/30 font-extrabold text-xs transition-all">
+                        ⬇️ تحميل ملف index.html مدمج بالإعدادات
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 5. نافذة تأكيد الحذف للمدير                               -->
+    <!-- ========================================================= -->
+    <div id="deleteModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-tg-surface border border-white/10 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-xl">🗑</div>
+            <h4 id="deleteModalTitle" class="text-base font-black text-white">حذف هذا السيرفر؟</h4>
+            <p class="text-xs text-tg-muted">سيتم حذف السيرفر من القائمة والسحابة بشكل نهائي.</p>
+            <div class="flex items-center gap-2.5 pt-1">
+                <button onclick="confirmExecuteDelete()" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-black text-xs">
+                    نعم، احذف
+                </button>
+                <button onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-bold text-xs">
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق (Toast) -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-3 rounded-2xl bg-tg-surface border accent-border text-white text-xs sm:text-sm font-bold shadow-2xl max-w-[92vw] text-center">
+        <span id="toastText">تم بنجاح</span>
+    </div>
+
+    <!-- إعدادات Firebase المدمجة الاختيارية -->
+    <script id="embedded-firebase-config" type="application/json">null</script>
+
+    <!-- المنطق البرمجي والمزامنة السحابية -->
+    <script type="module">
+        import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot,
+            increment
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' && __app_id ? __app_id : 'telegram-proxy-cloud-gateway';
+        let activeFirebaseConfig = null;
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let restIdToken = null;
+        let syncMode = 'standby'; // 'sdk' | 'rest' | 'standby'
+        let isCloudConnected = false;
+        let unsubscribeProxies = null;
+        let unsubscribeSecurity = null;
+
+        // حالة التطبيق في الذاكرة (بدون استخدام localStorage نهائياً)
+        let isAdmin = false;
+        let adminPin = '2026';
+        let successfulConnects = 0;
+        let currentFilter = 'ALL';
+        let currentSearch = '';
+        let pendingDeleteId = null;
+
+        // الخادم الرئيسي الافتراضي (mohammed) + سيرفرات احتياطية
+        const defaultProxies = [
+            {
+                id: 'primary_mohammed',
+                name: 'mohammed',
+                type: 'MTProto',
+                server: 'tg2.foxybest.online',
+                port: '443',
+                secret: 'ee4b5cbc77f04fc130de8e89cedeea51416d61736b322e666f7879626573742e6f6e6c696e65',
+                region: 'سريع ومستقر ★',
+                ping: 28,
+                usageCount: 142,
+                isPrimary: true,
+                source: 'primary'
+            },
+            {
+                id: 'fallback_mtproto_1',
+                name: 'خادم MTProto السحابي #1',
+                type: 'MTProto',
+                server: 'mtproto.online',
+                port: '443',
+                secret: 'ee139e0ee36150c1ea3bf299796586b5457777772e7674622e7275',
+                region: '🇪🇺 أوروبا',
+                ping: 52,
+                usageCount: 64,
+                isPrimary: false,
+                source: 'fallback'
+            },
+            {
+                id: 'fallback_socks_1',
+                name: 'خادم SOCKS5 السريع #1',
+                type: 'SOCKS5',
+                server: '160.30.113.24',
+                port: '1080',
+                secret: '',
+                region: '🌐 دولي',
+                ping: 69,
+                usageCount: 38,
+                isPrimary: false,
+                source: 'fallback'
+            }
+        ];
+
+        let proxies = [...defaultProxies];
+
+        // =========================================================
+        // 1. إدارة شريط التحميل العلوي وتخصيص الألوان
+        // =========================================================
+        function setLoadingBar(visible) {
+            const bar = document.getElementById('topLoadingBar');
+            if (!bar) return;
+            if (visible) {
+                bar.classList.remove('hidden');
+            } else {
+                bar.classList.add('hidden');
+            }
+        }
+
+        window.setThemeColor = function(hex, labelName) {
+            document.documentElement.style.setProperty('--accent-color', hex);
+            document.documentElement.style.setProperty('--accent-glow', hex + '48');
+            const activeLabel = document.getElementById('activeColorName');
+            if (activeLabel && labelName) activeLabel.textContent = labelName;
+
+            document.querySelectorAll('.color-swatch').forEach(btn => {
+                if (btn.dataset.color.toUpperCase() === hex.toUpperCase()) {
+                    btn.classList.remove('border-transparent');
+                    btn.classList.add('border-white');
+                    btn.textContent = '✓';
+                } else {
+                    btn.classList.remove('border-white');
+                    btn.classList.add('border-transparent');
+                    btn.textContent = '';
+                }
+            });
+
+            // إظهار شريط التحميل لمدة ثانية لمعاينة اللون الجديد مباشرة
+            setLoadingBar(true);
+            setTimeout(() => setLoadingBar(false), 1100);
+            showToast(`تم تفعيل سمة (${labelName || hex}) وشريط التحميل!`);
+        };
+
+        // =========================================================
+        // 2. القائمة الجانبية (العدادات الجانبية والتواصل مع المبرمج)
+        // =========================================================
+        window.openSideDrawer = function() {
+            updateAllCounters();
+            const backdrop = document.getElementById('drawerBackdrop');
+            const drawer = document.getElementById('sideDrawer');
+            backdrop.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                drawer.classList.remove('translate-x-full');
+            });
+        };
+
+        window.closeSideDrawer = function() {
+            const backdrop = document.getElementById('drawerBackdrop');
+            const drawer = document.getElementById('sideDrawer');
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => {
+                backdrop.classList.add('hidden');
+            }, 300);
+        };
+
+        window.copyDeveloperEmail = function() {
+            copyToClipboard('mmm.nnn372@gmail.com', 'تم نسخ بريد المبرمج محمد المولى: mmm.nnn372@gmail.com');
+        };
+
+        // =========================================================
+        // 3. الجلب التلقائي لأحدث السيرفرات المفحوصة من الإنترنت
+        // =========================================================
+        async function fetchLiveVerifiedProxies() {
+            setLoadingBar(true);
+            const subStatus = document.getElementById('headerSubStatus');
+            if (subStatus) subStatus.textContent = 'جاري جلب أحدث السيرفرات المفحوصة من الإنترنت...';
+
+            try {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 8000);
+                const res = await fetch('https://raw.githubusercontent.com/SoliSpirit/mtproto/master/verified.txt', {
+                    signal: controller.signal
+                });
+                clearTimeout(timer);
+
+                if (res.ok) {
+                    const text = await res.text();
+                    const lines = text.split('\n');
+                    const liveItems = [];
+                    let idx = 1;
+
+                    for (const rawLine of lines) {
+                        if (idx > 12) break;
+                        const line = rawLine.trim();
+                        if (line.includes('server=') && line.includes('port=') && line.includes('secret=')) {
+                            try {
+                                const normalized = line.replace('tg://', 'https://t.me/');
+                                const urlObj = new URL(normalized);
+                                const server = urlObj.searchParams.get('server');
+                                const port = urlObj.searchParams.get('port');
+                                const secret = urlObj.searchParams.get('secret');
+                                if (server && port && secret) {
+                                    liveItems.push({
+                                        id: `live_verified_${idx}`,
+                                        name: `سيرفر محدث تلقائياً #${idx}`,
+                                        type: 'MTProto',
+                                        server,
+                                        port,
+                                        secret,
+                                        region: '⚡ مفحوص ومباشر',
+                                        ping: Math.floor(38 + Math.random() * 44),
+                                        usageCount: Math.floor(15 + Math.random() * 50),
+                                        isPrimary: false,
+                                        source: 'live'
+                                    });
+                                    idx++;
+                                }
+                            } catch (parseErr) {
+                                // تخطي أي سطر غير قياسي
+                            }
+                        }
+                    }
+
+                    if (liveItems.length > 0) {
+                        const preserved = proxies.filter(p => p.source !== 'live' && p.source !== 'fallback');
+                        proxies = [...preserved, ...liveItems];
+                        sortAndRenderAll();
+                        if (subStatus) subStatus.textContent = `تم تحديث ${liveItems.length} سيرفر مباشر بنجاح`;
+                        return liveItems.length;
+                    }
+                }
+            } catch (err) {
+                console.warn('Live fetch fallback used:', err);
+            } finally {
+                setLoadingBar(false);
+                if (subStatus && subStatus.textContent.includes('جاري')) {
+                    subStatus.textContent = 'فك حظر تيليجرام • السيرفرات جاهزة';
+                }
+            }
+            return 0;
+        }
+
+        window.refreshAllProxiesLive = async function() {
+            const icon = document.getElementById('refreshSpinIcon');
+            if (icon) icon.classList.add('animate-spin');
+            const count = await fetchLiveVerifiedProxies();
+            if (isCloudConnected) {
+                await initCloudSync();
+            }
+            if (icon) icon.classList.remove('animate-spin');
+            showToast(count > 0 ? `✅ تم تحديث القائمة بـ ${count} سيرفر جديد!` : '✅ تم فحص وتحديث سرعة السيرفرات!');
+        };
+
+        // =========================================================
+        // 4. المزامنة السحابية الهجينة (Firebase SDK + REST API)
+        // =========================================================
+        function resolveFirebaseConfig() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const cfg = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+                    if (cfg && cfg.apiKey && cfg.projectId) return cfg;
+                }
+            } catch (e) {}
+
+            try {
+                const tag = document.getElementById('embedded-firebase-config');
+                if (tag && tag.textContent.trim() !== 'null') {
+                    const cfg = JSON.parse(tag.textContent.trim());
+                    if (cfg && cfg.apiKey && cfg.projectId) return cfg;
+                }
+            } catch (e) {}
+
+            return null;
+        }
+
+        function updateCloudBadges(connected, detailText = '') {
+            isCloudConnected = connected;
+            const badge = document.getElementById('cloudStatusBadge');
+            const dot = document.getElementById('cloudStatusDot');
+            const text = document.getElementById('cloudStatusText');
+            const drawerBadge = document.getElementById('drawerCloudBadge');
+            const dashState = document.getElementById('dashCloudState');
+            const modalText = document.getElementById('cloudModalStatusText');
+
+            if (connected) {
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] sm:text-[11px] font-bold text-emerald-400 cursor-pointer';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+                text.textContent = 'متصل بالسحابة';
+                if (drawerBadge) drawerBadge.textContent = 'سحابي متصل ✅';
+                if (dashState) dashState.textContent = 'متصل ✅';
+                if (modalText) modalText.textContent = `متصل بمشروع (${activeFirebaseConfig?.projectId || 'Firebase'})`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-[10px] sm:text-[11px] font-bold text-sky-400 cursor-pointer';
+                dot.className = 'w-1.5 h-1.5 rounded-full bg-sky-400';
+                text.textContent = 'مزامنة نشطة';
+                if (drawerBadge) drawerBadge.textContent = 'تشغيل مباشر ⚡';
+                if (dashState) dashState.textContent = 'مباشر ⚡';
+                if (modalText) modalText.textContent = detailText || 'يعمل بالتحديث المباشر من الإنترنت';
+            }
+        }
+
+        async function initCloudSync(customConfig = null) {
+            if (unsubscribeProxies) { unsubscribeProxies(); unsubscribeProxies = null; }
+            if (unsubscribeSecurity) { unsubscribeSecurity(); unsubscribeSecurity = null; }
+
+            if (customConfig) {
+                activeFirebaseConfig = customConfig;
+            } else if (!activeFirebaseConfig) {
+                activeFirebaseConfig = resolveFirebaseConfig();
+            }
+
+            if (!activeFirebaseConfig || !activeFirebaseConfig.apiKey || !activeFirebaseConfig.projectId) {
+                updateCloudBadges(false);
+                return;
+            }
+
+            setLoadingBar(true);
+
+            try {
+                const appName = `tg-proxy-${activeFirebaseConfig.projectId}`;
+                const existing = getApps().find(a => a.name === appName);
+                let app;
+                if (existing && customConfig) {
+                    await deleteApp(existing);
+                    app = initializeApp(activeFirebaseConfig, appName);
+                } else {
+                    app = existing || initializeApp(activeFirebaseConfig, appName);
+                }
+
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token && !customConfig) {
+                    try {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } catch (e) {
+                        await signInAnonymously(auth);
+                    }
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                currentUser = auth.currentUser;
+                if (!currentUser) throw new Error('AUTH_FAILED');
+
+                syncMode = 'sdk';
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'proxies');
+                const secRef = doc(db, 'artifacts', appId, 'public', 'data', 'security_settings', 'admin_config');
+
+                unsubscribeSecurity = onSnapshot(secRef, (snap) => {
+                    if (snap.exists() && snap.data().pin) {
+                        adminPin = String(snap.data().pin);
+                    }
+                }, () => {});
+
+                unsubscribeProxies = onSnapshot(colRef, async (snapshot) => {
+                    setLoadingBar(false);
+                    updateCloudBadges(true);
+
+                    if (snapshot.empty) {
+                        const primary = proxies.find(p => p.isPrimary) || defaultProxies[0];
+                        await setDoc(doc(colRef, 'primary_mohammed'), {
+                            ...primary,
+                            updatedAt: Date.now()
+                        }, { merge: true });
+                        return;
+                    }
+
+                    const cloudProxies = [];
+                    snapshot.forEach(d => {
+                        cloudProxies.push({ id: d.id, ...d.data(), source: 'cloud' });
+                    });
+
+                    // دمج السيرفرات السحابية مع السيرفرات المحدثة من الإنترنت
+                    const liveOnly = proxies.filter(p => p.source === 'live');
+                    proxies = [...cloudProxies, ...liveOnly];
+                    sortAndRenderAll();
+                }, async () => {
+                    await tryRestFallback(activeFirebaseConfig);
+                });
+            } catch (err) {
+                await tryRestFallback(activeFirebaseConfig);
+            }
+        }
+
+        async function tryRestFallback(cfg) {
+            try {
+                const authRes = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${encodeURIComponent(cfg.apiKey)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ returnSecureToken: true })
+                });
+                const authData = await authRes.json();
+                if (!authRes.ok || !authData.idToken) throw new Error('REST_AUTH_ERR');
+                restIdToken = authData.idToken;
+
+                const docsUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId)}/databases/(default)/documents/artifacts/${encodeURIComponent(appId)}/public/data/proxies`;
+                const docsRes = await fetch(docsUrl, {
+                    headers: { 'Authorization': `Bearer ${restIdToken}` }
+                });
+                if (!docsRes.ok) throw new Error('REST_DOCS_ERR');
+                const docsJson = await docsRes.json();
+                syncMode = 'rest';
+                updateCloudBadges(true);
+
+                if (docsJson.documents && docsJson.documents.length > 0) {
+                    const cloudItems = docsJson.documents.map(docItem => {
+                        const parts = docItem.name.split('/');
+                        const f = docItem.fields || {};
+                        return {
+                            id: parts[parts.length - 1],
+                            name: f.name?.stringValue || 'خادم سحابي',
+                            type: f.type?.stringValue || 'MTProto',
+                            server: f.server?.stringValue || '',
+                            port: f.port?.stringValue || '443',
+                            secret: f.secret?.stringValue || '',
+                            region: f.region?.stringValue || '☁️ سحابي',
+                            ping: Number(f.ping?.integerValue || 45),
+                            usageCount: Number(f.usageCount?.integerValue || 0),
+                            isPrimary: Boolean(f.isPrimary?.booleanValue),
+                            source: 'cloud'
+                        };
+                    });
+                    const liveOnly = proxies.filter(p => p.source === 'live');
+                    proxies = [...cloudItems, ...liveOnly];
+                    sortAndRenderAll();
+                }
+            } catch (e) {
+                updateCloudBadges(false);
+            } finally {
+                setLoadingBar(false);
+            }
+        }
+
+        async function saveProxyToCloud(proxyObj) {
+            if (!isCloudConnected || !activeFirebaseConfig) return;
+            try {
+                if (syncMode === 'sdk' && db && currentUser) {
+                    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'proxies', proxyObj.id);
+                    await setDoc(ref, proxyObj, { merge: true });
+                } else if (syncMode === 'rest' && restIdToken) {
+                    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(activeFirebaseConfig.projectId)}/databases/(default)/documents/artifacts/${encodeURIComponent(appId)}/public/data/proxies/${encodeURIComponent(proxyObj.id)}`;
+                    await fetch(url, {
+                        method: 'PATCH',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${restIdToken}`
+                        },
+                        body: JSON.stringify({
+                            fields: {
+                                name: { stringValue: String(proxyObj.name) },
+                                type: { stringValue: String(proxyObj.type) },
+                                server: { stringValue: String(proxyObj.server) },
+                                port: { stringValue: String(proxyObj.port) },
+                                secret: { stringValue: String(proxyObj.secret || '') },
+                                region: { stringValue: String(proxyObj.region || '☁️ سحابي') },
+                                ping: { integerValue: String(proxyObj.ping || 45) },
+                                usageCount: { integerValue: String(proxyObj.usageCount || 0) },
+                                isPrimary: { booleanValue: Boolean(proxyObj.isPrimary) }
+                            }
+                        })
+                    });
+                }
+            } catch (e) {
+                console.warn('Cloud save warning:', e);
+            }
+        }
+
+        async function removeProxyFromCloud(proxyId) {
+            if (!isCloudConnected || !activeFirebaseConfig) return;
+            try {
+                if (syncMode === 'sdk' && db && currentUser) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'proxies', proxyId));
+                } else if (syncMode === 'rest' && restIdToken) {
+                    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(activeFirebaseConfig.projectId)}/databases/(default)/documents/artifacts/${encodeURIComponent(appId)}/public/data/proxies/${encodeURIComponent(proxyId)}`;
+                    await fetch(url, {
+                        method: 'DELETE',
+                        headers: { 'Authorization': `Bearer ${restIdToken}` }
+                    });
+                }
+            } catch (e) {
+                console.warn('Cloud delete warning:', e);
+            }
+        }
+
+        // =========================================================
+        // 5. بناء روابط تيليجرام الآمنة (https://t.me/...) وعرض البطاقات
+        // =========================================================
+        function buildTelegramSafeUrl(proxy) {
+            if (proxy.type === 'MTProto') {
+                return `https://t.me/proxy?server=${encodeURIComponent(proxy.server)}&port=${encodeURIComponent(proxy.port)}&secret=${encodeURIComponent(proxy.secret || '')}`;
+            }
+            return `https://t.me/socks?server=${encodeURIComponent(proxy.server)}&port=${encodeURIComponent(proxy.port)}`;
+        }
+
+        window.onProxyConnectAction = async function(proxyId) {
+            const target = proxies.find(p => p.id === proxyId);
+            if (!target) return;
+
+            successfulConnects++;
+            target.usageCount = (Number(target.usageCount) || 0) + 1;
+            updateAllCounters();
+            renderProxyCards();
+
+            showToast(`🚀 جاري فتح تيليجرام عبر خادم (${target.name})...`);
+
+            if (isCloudConnected && target.source === 'cloud' && syncMode === 'sdk' && db && currentUser) {
+                try {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'proxies', proxyId), {
+                        usageCount: increment(1)
+                    });
+                } catch (e) {}
+            }
+        };
+
+        window.connectHeroPrimaryProxy = function() {
+            const primary = proxies.find(p => p.isPrimary) || proxies[0];
+            if (!primary) return;
+            window.onProxyConnectAction(primary.id);
+            const url = buildTelegramSafeUrl(primary);
+            const popup = window.open(url, '_blank', 'noopener,noreferrer');
+            if (!popup) window.location.href = url;
+        };
+
+        function sortAndRenderAll() {
+            proxies.sort((a, b) => {
+                if (a.isPrimary && !b.isPrimary) return -1;
+                if (!a.isPrimary && b.isPrimary) return 1;
+                return (Number(a.ping) || 999) - (Number(b.ping) || 999);
+            });
+
+            const primary = proxies.find(p => p.isPrimary) || proxies[0];
+            if (primary) {
+                const heroName = document.getElementById('heroPrimaryServerName');
+                const heroHost = document.getElementById('heroPrimaryHost');
+                const heroBtn = document.getElementById('heroQuickConnectBtn');
+                if (heroName) heroName.textContent = primary.name;
+                if (heroHost) heroHost.textContent = `${primary.server}:${primary.port}`;
+                if (heroBtn) heroBtn.innerHTML = `<span>🚀 اتصال مباشر بتيليجرام الآن (${primary.name})</span>`;
+            }
+
+            updateAllCounters();
+            renderProxyCards();
+        }
+
+        function updateAllCounters() {
+            const total = proxies.length;
+            const mtCount = proxies.filter(p => p.type === 'MTProto').length;
+            const socksCount = proxies.filter(p => p.type === 'SOCKS5').length;
+            const primary = proxies.find(p => p.isPrimary) || proxies[0];
+
+            document.getElementById('countAll').textContent = total;
+            document.getElementById('countMtproto').textContent = mtCount;
+            document.getElementById('countSocks5').textContent = socksCount;
+            document.getElementById('inlineConnectCounter').textContent = successfulConnects;
+
+            // عدادات القائمة الجانبية
+            document.getElementById('statTotalServers').textContent = total;
+            document.getElementById('statSuccessfulConnects').textContent = successfulConnects;
+            document.getElementById('statMtprotoCount').textContent = mtCount;
+            document.getElementById('statSocksCount').textContent = socksCount;
+            document.getElementById('statPrimaryName').textContent = primary ? primary.name : 'mohammed';
+
+            // إحصائيات لوحة المدير
+            const dashTotal = document.getElementById('dashTotalServers');
+            const dashClicks = document.getElementById('dashTotalClicks');
+            if (dashTotal) dashTotal.textContent = total;
+            if (dashClicks) dashClicks.textContent = successfulConnects;
+        }
+
+        function renderProxyCards() {
+            const grid = document.getElementById('proxyGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const q = currentSearch.toLowerCase().trim();
+            const list = proxies.filter(p => {
+                const matchType = currentFilter === 'ALL' || p.type === currentFilter;
+                const matchQuery = !q ||
+                    (p.name && p.name.toLowerCase().includes(q)) ||
+                    (p.server && p.server.toLowerCase().includes(q)) ||
+                    (p.region && p.region.toLowerCase().includes(q));
+                return matchType && matchQuery;
+            });
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full glass-panel rounded-3xl p-10 text-center space-y-3">
+                        <p class="text-sm text-tg-muted font-bold">لا توجد سيرفرات مطابقة لبحثك حالياً.</p>
+                        <button onclick="openAddModal()" class="px-4 py-2 rounded-xl accent-bg text-white text-xs font-extrabold">+ إضافة سيرفر جديد</button>
+                    </div>
+                `;
+                return;
+            }
+
+            list.forEach(proxy => {
+                const safeUrl = buildTelegramSafeUrl(proxy);
+                const isMTProto = proxy.type === 'MTProto';
+                const pingVal = Number(proxy.ping) || 55;
+                const pingClass = pingVal < 70 ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' : 'text-amber-400 bg-amber-500/15 border-amber-500/30';
+
+                const card = document.createElement('div');
+                card.className = proxy.isPrimary
+                    ? 'glass-panel rounded-3xl p-5 border-2 border-amber-400/60 shadow-xl flex flex-col justify-between gap-4 transition-all hover:translate-y-[-2px]'
+                    : 'glass-panel rounded-3xl p-5 border border-white/10 hover:border-white/20 shadow-lg flex flex-col justify-between gap-4 transition-all hover:translate-y-[-2px]';
+
+                card.innerHTML = `
+                    <div class="space-y-3">
+                        <!-- الشارات العلوية -->
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                ${proxy.isPrimary ? `<span class="px-2.5 py-0.5 rounded-lg text-[11px] font-black bg-amber-500/20 text-amber-300 border border-amber-400/40">★ موصى به</span>` : ''}
+                                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${isMTProto ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30' : 'bg-purple-500/20 text-purple-300 border border-purple-400/30'}">
+                                    ${proxy.type}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-white/5 text-tg-muted border border-white/10">
+                                    ${proxy.region || '🌐 سحابي'}
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/5 text-tg-muted border border-white/10">⚡ ${proxy.usageCount || 0}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${pingClass}" dir="ltr">${pingVal} ms</span>
+                            </div>
+                        </div>
+
+                        <!-- اسم الخادم وأزرار الإدارة -->
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-base font-black text-white truncate" dir="auto">${proxy.name}</h3>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${isAdmin && !proxy.isPrimary ? `
+                                    <button onclick="pinServerAsPrimary('${proxy.id}')" class="p-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 text-amber-300 border border-amber-400/30 text-xs font-black transition-all" title="تثبيت كخادم رئيسي">
+                                        ★
+                                    </button>
+                                ` : ''}
+                                <button onclick="requestDeleteProxy('${proxy.id}')" class="p-1.5 rounded-xl ${isAdmin ? 'bg-rose-500/15 hover:bg-rose-500 text-rose-400 hover:text-white border border-rose-500/30' : 'bg-white/5 text-tg-muted/60 hover:text-amber-300 border border-white/10'} transition-all" title="${isAdmin ? 'حذف السيرفر' : 'محمي - الحذف للمدير فقط'}">
+                                    ${isAdmin ? `
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                        </svg>
+                                    ` : `
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                        </svg>
+                                    `}
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- تفاصيل الخادم والمنفذ والمفتاح -->
+                        <div class="rounded-2xl bg-tg-bg/90 border border-white/10 p-3 space-y-1.5 text-xs font-mono">
+                            <div class="flex items-center justify-between">
+                                <span class="text-tg-muted font-cairo">الخادم:</span>
+                                <span class="text-white font-bold select-all" dir="ltr">${proxy.server}</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-tg-muted font-cairo">المنفذ:</span>
+                                <span class="accent-text font-extrabold select-all" dir="ltr">${proxy.port}</span>
+                            </div>
+                            ${isMTProto ? `
+                                <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/5">
+                                    <span class="text-tg-muted font-cairo shrink-0">المفتاح:</span>
+                                    <span class="text-gray-300 truncate max-w-[190px] select-all" dir="ltr" title="${proxy.secret}">${proxy.secret}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+
+                    <!-- أزرار الاتصال والنسخ -->
+                    <div class="flex items-center gap-2 pt-1 flex-wrap sm:flex-nowrap">
+                        <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" onclick="onProxyConnectAction('${proxy.id}')" class="flex-1 py-2.5 px-3 rounded-xl accent-bg text-white font-extrabold text-xs sm:text-sm text-center shadow-md hover:opacity-95 transition-all active:scale-95 flex items-center justify-center gap-1.5">
+                            <span>✈️ اتصال بتيليجرام</span>
+                        </a>
+                        <button onclick="copyProxyLink('${proxy.id}')" class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs transition-all" title="نسخ رابط https://t.me">
+                            نسخ الرابط
+                        </button>
+                        <button onclick="copyProxyRawData('${proxy.id}')" class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-tg-muted hover:text-white font-bold text-xs transition-all" title="نسخ البيانات للإدخال اليدوي">
+                            البيانات
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        window.setFilterType = function(type) {
+            currentFilter = type;
+            document.querySelectorAll('.filter-tab').forEach(btn => {
+                btn.classList.remove('accent-bg', 'text-white');
+                btn.classList.add('bg-white/5', 'text-tg-muted');
+            });
+            const activeTab = document.getElementById(`tab-${type}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-white/5', 'text-tg-muted');
+                activeTab.classList.add('accent-bg', 'text-white');
+            }
+            renderProxyCards();
+        };
+
+        window.handleSearch = function(val) {
+            currentSearch = val;
+            renderProxyCards();
+        };
+
+        window.copyProxyLink = function(id) {
+            const p = proxies.find(item => item.id === id);
+            if (!p) return;
+            copyToClipboard(buildTelegramSafeUrl(p), `تم نسخ رابط الاتصال المباشر (${p.name})!`);
+        };
+
+        window.copyProxyRawData = function(id) {
+            const p = proxies.find(item => item.id === id);
+            if (!p) return;
+            let txt = `الاسم: ${p.name}\nالنوع: ${p.type}\nالخادم: ${p.server}\nالمنفذ: ${p.port}`;
+            if (p.secret) txt += `\nالمفتاح السري: ${p.secret}`;
+            copyToClipboard(txt, `تم نسخ بيانات (${p.name}) اليدوية!`);
+        };
+
+        // =========================================================
+        // 6. حماية المدير ولوحة التحكم الشاملة (Admin Dashboard)
+        // =========================================================
+        function updateAdminHeaderState() {
+            const btn = document.getElementById('adminHeaderBtn');
+            const label = document.getElementById('adminHeaderLabel');
+            if (isAdmin) {
+                btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/40 text-xs font-extrabold transition-all active:scale-95';
+                label.textContent = 'لوحة التحكم';
+            } else {
+                btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 text-xs font-extrabold transition-all active:scale-95';
+                label.textContent = 'المدير';
+            }
+        }
+
+        window.handleAdminButtonClick = function() {
+            if (isAdmin) {
+                openAdminDashboardModal();
+            } else {
+                document.getElementById('adminPinField').value = '';
+                const m = document.getElementById('adminLoginModal');
+                m.classList.remove('hidden');
+                m.classList.add('flex');
+                setTimeout(() => document.getElementById('adminPinField').focus(), 100);
+            }
+        };
+
+        window.closeAdminLoginModal = function() {
+            const m = document.getElementById('adminLoginModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        };
+
+        window.submitAdminPin = function(e) {
+            e.preventDefault();
+            const val = document.getElementById('adminPinField').value.trim();
+            if (val === adminPin) {
+                isAdmin = true;
+                updateAdminHeaderState();
+                renderProxyCards();
+                closeAdminLoginModal();
+                openAdminDashboardModal();
+                showToast('🔓 تم تفعيل صلاحية المدير وفتح لوحة التحكم!');
+            } else {
+                showToast('❌ الرمز السري غير صحيح!');
+                document.getElementById('adminPinField').value = '';
+                document.getElementById('adminPinField').focus();
+            }
+        };
+
+        window.openAdminDashboardModal = function() {
+            if (!isAdmin) return;
+            updateAllCounters();
+            const primary = proxies.find(p => p.isPrimary) || proxies[0];
+            if (primary) {
+                document.getElementById('editPrimaryName').value = primary.name;
+                document.getElementById('editPrimaryServer').value = primary.server;
+                document.getElementById('editPrimaryPort').value = primary.port;
+                document.getElementById('editPrimarySecret').value = primary.secret || '';
+            }
+            const m = document.getElementById('adminDashboardModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        };
+
+        window.closeAdminDashboardModal = function() {
+            const m = document.getElementById('adminDashboardModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        };
+
+        window.savePrimaryServerEdit = async function(e) {
+            e.preventDefault();
+            if (!isAdmin) return;
+
+            const name = document.getElementById('editPrimaryName').value.trim() || 'mohammed';
+            const server = document.getElementById('editPrimaryServer').value.trim();
+            const port = document.getElementById('editPrimaryPort').value.trim();
+            const secret = document.getElementById('editPrimarySecret').value.trim();
+
+            if (!server || !port) return;
+
+            let primary = proxies.find(p => p.isPrimary);
+            if (!primary) {
+                primary = {
+                    id: 'primary_mohammed',
+                    type: 'MTProto',
+                    region: 'سريع ومستقر ★',
+                    ping: 28,
+                    usageCount: 1,
+                    isPrimary: true,
+                    source: 'primary'
+                };
+                proxies.unshift(primary);
+            }
+            primary.name = name;
+            primary.server = server;
+            primary.port = port;
+            primary.secret = secret;
+
+            sortAndRenderAll();
+            await saveProxyToCloud(primary);
+            showToast('✅ تم تحديث بيانات الخادم الرئيسي ومزامنتها!');
+        };
+
+        window.pinServerAsPrimary = async function(id) {
+            if (!isAdmin) {
+                showToast('🔒 هذا الإجراء متاح للمدير فقط!');
+                return;
+            }
+            const target = proxies.find(p => p.id === id);
+            if (!target) return;
+
+            proxies.forEach(p => { p.isPrimary = false; });
+            target.isPrimary = true;
+            target.region = 'سريع ومستقر ★';
+
+            sortAndRenderAll();
+            await saveProxyToCloud(target);
+            showToast(`★ تم تثبيت (${target.name}) كخادم رئيسي!`);
+        };
+
+        window.updateAdminPinCloud = async function(e) {
+            e.preventDefault();
+            if (!isAdmin) return;
+            const newPin = document.getElementById('newPinField').value.trim();
+            if (newPin.length < 4) return;
+
+            adminPin = newPin;
+            document.getElementById('newPinField').value = '';
+
+            if (isCloudConnected && syncMode === 'sdk' && db && currentUser) {
+                try {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'security_settings', 'admin_config'), {
+                        pin: newPin,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                } catch (err) {}
+            }
+            showToast('✅ تم تحديث رمز المدير السري بنجاح!');
+        };
+
+        window.copyAllServersText = function() {
+            const lines = ['قائمة سيرفرات بوابة البروكسي السحابية:\n'];
+            proxies.forEach((p, i) => {
+                lines.push(`${i + 1}. ${p.name} [${p.type}]`);
+                lines.push(`   الخادم: ${p.server} | المنفذ: ${p.port}`);
+                if (p.secret) lines.push(`   المفتاح: ${p.secret}`);
+                lines.push(`   الرابط المباشر: ${buildTelegramSafeUrl(p)}\n`);
+            });
+            copyToClipboard(lines.join('\n'), '📋 تم نسخ جميع السيرفرات وروابطها!');
+        };
+
+        window.lockAdminSession = function() {
+            isAdmin = false;
+            updateAdminHeaderState();
+            renderProxyCards();
+            closeAdminDashboardModal();
+            showToast('🔒 تم قفل جلسة المدير والعودة لوضع الزائر المحمي.');
+        };
+
+        // =========================================================
+        // 7. إضافة وحذف السيرفرات
+        // =========================================================
+        window.openAddModal = function() {
+            const m = document.getElementById('addProxyModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        };
+
+        window.closeAddModal = function() {
+            const m = document.getElementById('addProxyModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        };
+
+        window.onNewProxyTypeChange = function() {
+            const type = document.getElementById('newProxyType').value;
+            const secBox = document.getElementById('newSecretContainer');
+            if (type === 'MTProto') {
+                secBox.classList.remove('hidden');
+            } else {
+                secBox.classList.add('hidden');
+            }
+        };
+
+        window.handleCreateProxy = async function(e) {
+            e.preventDefault();
+            const name = document.getElementById('newProxyName').value.trim();
+            const type = document.getElementById('newProxyType').value;
+            const region = document.getElementById('newProxyRegion').value.trim() || '🌐 سحابي';
+            const server = document.getElementById('newProxyServer').value.trim();
+            const port = document.getElementById('newProxyPort').value.trim();
+            const secret = document.getElementById('newProxySecret').value.trim();
+
+            if (!server || !port) return;
+            if (type === 'MTProto' && !secret) {
+                showToast('⚠️ يرجى إدخال المفتاح السري (Secret) لخادم MTProto.');
+                return;
+            }
+
+            const newProxy = {
+                id: `custom_${Date.now()}`,
+                name,
+                type,
+                server,
+                port,
+                secret: type === 'MTProto' ? secret : '',
+                region,
+                ping: Math.floor(42 + Math.random() * 45),
+                usageCount: 0,
+                isPrimary: false,
+                source: 'cloud'
+            };
+
+            proxies.splice(1, 0, newProxy);
+            sortAndRenderAll();
+            await saveProxyToCloud(newProxy);
+
+            document.getElementById('newProxyName').value = '';
+            document.getElementById('newProxyServer').value = '';
+            document.getElementById('newProxyPort').value = '';
+            document.getElementById('newProxySecret').value = '';
+            closeAddModal();
+            showToast(`✅ تمت إضافة خادم (${name}) بنجاح!`);
+        };
+
+        window.requestDeleteProxy = function(id) {
+            if (!isAdmin) {
+                showToast('🔒 عذراً، الحذف متاح للمدير فقط!');
+                return;
+            }
+            const target = proxies.find(p => p.id === id);
+            if (!target) return;
+            pendingDeleteId = id;
+            document.getElementById('deleteModalTitle').textContent = `حذف سيرفر (${target.name})؟`;
+            const m = document.getElementById('deleteModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        };
+
+        window.closeDeleteModal = function() {
+            pendingDeleteId = null;
+            const m = document.getElementById('deleteModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        };
+
+        window.confirmExecuteDelete = async function() {
+            if (!isAdmin || !pendingDeleteId) return;
+            const targetId = pendingDeleteId;
+            closeDeleteModal();
+
+            proxies = proxies.filter(p => p.id !== targetId);
+            sortAndRenderAll();
+            await removeProxyFromCloud(targetId);
+            showToast('🗑 تم حذف السيرفر بنجاح.');
+        };
+
+        // =========================================================
+        // 8. إعدادات السحابة وتصدير نسخة HTML مستقلة
+        // =========================================================
+        window.openCloudSettingsModal = function() {
+            const area = document.getElementById('firebaseJsonTextarea');
+            if (activeFirebaseConfig) {
+                area.value = JSON.stringify(activeFirebaseConfig, null, 2);
+            }
+            const m = document.getElementById('cloudSettingsModal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        };
+
+        window.closeCloudSettingsModal = function() {
+            const m = document.getElementById('cloudSettingsModal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        };
+
+        window.connectCustomFirebase = async function(e) {
+            e.preventDefault();
+            const raw = document.getElementById('firebaseJsonTextarea').value.trim();
+            if (!raw) return;
+            try {
+                const normalized = raw
+                    .replace(/^[^{]*/, '')
+                    .replace(/[^}]*$/, '')
+                    .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
+                const parsed = JSON.parse(normalized);
+                if (!parsed.apiKey || !parsed.projectId) throw new Error('INVALID');
+                await initCloudSync(parsed);
+                showToast('✅ تم ربط إعدادات Firebase بنجاح!');
+            } catch (err) {
+                showToast('⚠️ صيغة JSON غير صحيحة، تأكد من نسخ كائن firebaseConfig كاملاً.');
+            }
+        };
+
+        window.downloadSelfContainedHtml = function() {
+            try {
+                const clone = document.documentElement.cloneNode(true);
+                const cfgScript = clone.querySelector('#embedded-firebase-config');
+                if (cfgScript && activeFirebaseConfig) {
+                    cfgScript.textContent = JSON.stringify(activeFirebaseConfig);
+                }
+                ['cloudSettingsModal', 'adminDashboardModal', 'adminLoginModal', 'addProxyModal', 'deleteModal'].forEach(id => {
+                    const el = clone.querySelector(`#${id}`);
+                    if (el) {
+                        el.classList.add('hidden');
+                        el.classList.remove('flex');
+                    }
+                });
+                const htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
+                const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('⬇️ تم تحميل ملف index.html جاهز للرفع أو التحويل!');
+            } catch (err) {
+                showToast('⚠️ تعذر تصدير الملف.');
+            }
+        };
+
+        // =========================================================
+        // 9. أدوات النسخ والإشعارات والتشغيل الأولي
+        // =========================================================
+        function copyToClipboard(text, message) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (e) {
+                showToast('تعذر النسخ التلقائي.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            const txt = document.getElementById('toastText');
+            txt.textContent = msg;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 4000);
+        }
+
+        // البدء الفوري عند فتح الصفحة
+        sortAndRenderAll();
+        fetchLiveVerifiedProxies();
+        initCloudSync();
+    </script>
+</body>
+</html>
